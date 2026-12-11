@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liquid Distortion Hero · Trade Front Studio motion proof</title>
+<meta name="description" content="A capability proof: a pointer-reactive WebGL liquid-distortion hero built in plain HTML/CSS/vanilla JS, no framework, no build step, no external requests.">
+<style>
+  :root{
+    --canvas:#070b14; --ink:#f4f7ff; --muted:#9fb0cc; --accent:#5ad1ff;
+    --font-display:"Clash Display","Space Grotesk",system-ui,sans-serif;
+    --font-body:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0}
+  html,body{height:100%}
+  body{background:var(--canvas);color:var(--ink);font-family:var(--font-body);overflow:hidden}
+  .stage{position:fixed;inset:0}
+  canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  /* Fallback poster shown until WebGL confirms, and for reduced-motion / no-WebGL */
+  .poster{position:absolute;inset:0;background:
+      radial-gradient(120% 90% at 72% 18%, #123a52 0%, transparent 55%),
+      radial-gradient(90% 80% at 20% 90%, #1b2a6b 0%, transparent 60%),
+      linear-gradient(160deg,#0a1222 0%,#070b14 70%);}
+  .scrim{position:absolute;inset:0;background:
+      linear-gradient(180deg, rgba(4,8,16,.55) 0%, rgba(4,8,16,0) 32%),
+      linear-gradient(0deg, rgba(4,8,16,.72) 0%, rgba(4,8,16,0) 46%);
+      pointer-events:none}
+  .wrap{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;
+      padding:clamp(24px,5vw,80px);max-width:1200px}
+  .kicker{font-size:.8rem;letter-spacing:.32em;text-transform:uppercase;color:var(--accent);
+      margin-bottom:18px;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+  h1{font-family:var(--font-display);font-weight:600;line-height:.96;letter-spacing:-.02em;
+      font-size:clamp(2.6rem,8.5vw,7rem);text-wrap:balance;text-shadow:0 2px 30px rgba(0,0,0,.5)}
+  h1 em{font-style:normal;color:var(--accent)}
+  p.sub{margin-top:22px;max-width:46ch;font-size:clamp(1rem,1.5vw,1.2rem);color:var(--muted);
+      line-height:1.5;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+  .meta{position:absolute;top:clamp(20px,4vw,40px);left:clamp(24px,5vw,80px);
+      font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .hint{position:absolute;right:clamp(24px,5vw,80px);bottom:clamp(24px,5vw,80px);
+      font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);opacity:.8}
+  .fps{position:absolute;top:clamp(20px,4vw,40px);right:clamp(24px,5vw,80px);
+      font-variant-numeric:tabular-nums;font-size:.74rem;letter-spacing:.1em;color:var(--muted);opacity:.7}
+  @media (prefers-reduced-motion: reduce){ .hint{display:none} }
+  @media (max-width:640px){ .meta,.fps{top:16px} }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="poster" id="poster"></div>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="scrim"></div>
+  <div class="wrap">
+    <div class="meta">Trade Front Studio · Motion proof</div>
+    <div class="fps" id="fps">··· fps</div>
+    <div class="kicker">Liquid distortion</div>
+    <h1>Built in-house.<br><em>No framework.</em></h1>
+    <p class="sub">Raw WebGL, zero dependencies, no build step. The surface warps toward your cursor; it freezes to a clean still for reduced-motion and non-WebGL devices.</p>
+    <div class="hint">Move your cursor →</div>
+  </div>
+</div>
+<script>
+(function(){
+  "use strict";
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  var canvas = document.getElementById("gl");
+  var poster = document.getElementById("poster");
+  var fpsEl = document.getElementById("fps");
+
+  var gl = canvas.getContext("webgl", {antialias:false, alpha:false, powerPreference:"high-performance"});
+  if(!gl){ fpsEl.textContent = "static (no WebGL)"; return; } // poster stays, text is complete
+
+  // ---- Procedurally drawn source texture (no stock imagery, no network) ----
+  var tc = document.createElement("canvas"); tc.width = 1024; tc.height = 1024;
+  var c = tc.getContext("2d");
+  function paintTexture(){
+    var g = c.createLinearGradient(0,0,1024,1024);
+    g.addColorStop(0,"#0a1b3a"); g.addColorStop(.5,"#123a52"); g.addColorStop(1,"#1b2a6b");
+    c.fillStyle=g; c.fillRect(0,0,1024,1024);
+    // glowing blobs
+    var blobs=[["#2ea8ff",300,260,360],["#5ad1ff",760,360,260],["#6c5cff",520,760,420]];
+    for(var i=0;i<blobs.length;i++){var b=blobs[i];var rg=c.createRadialGradient(b[1],b[2],0,b[1],b[2],b[3]);
+      rg.addColorStop(0,b[0]); rg.addColorStop(1,"rgba(10,20,40,0)"); c.globalAlpha=.55; c.fillStyle=rg; c.fillRect(0,0,1024,1024);}
+    c.globalAlpha=1;
+    // thin motif lines
+    c.strokeStyle="rgba(180,220,255,.16)"; c.lineWidth=2;
+    for(var y=120;y<1024;y+=120){c.beginPath();c.moveTo(0,y);
+      for(var x=0;x<=1024;x+=32){c.lineTo(x, y + Math.sin((x/1024)*6.28+y)*14);} c.stroke();}
+    // wordmark
+    c.fillStyle="rgba(244,247,255,.92)"; c.textAlign="center"; c.textBaseline="middle";
+    c.font="700 150px ui-sans-serif,system-ui,sans-serif"; c.fillText("MOTION",512,470);
+    c.font="600 60px ui-sans-serif,system-ui,sans-serif"; c.fillStyle="rgba(90,209,255,.9)";
+    c.fillText("TRADE FRONT STUDIO",512,585);
+  }
+  paintTexture();
+
+  var tex = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, tex);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,tc);
+
+  var vsrc = "attribute vec2 p; varying vec2 uv; void main(){ uv=p*0.5+0.5; gl_Position=vec4(p,0.0,1.0);} ";
+  var fsrc = [
+    "precision highp float;",
+    "varying vec2 uv;",
+    "uniform sampler2D tex;",
+    "uniform vec2 res;",
+    "uniform vec2 mouse;",   // 0..1, smoothed
+    "uniform float t;",
+    "uniform float amp;",     // global displacement amount (0 when reduced motion)
+    // cheap 2D noise
+    "vec2 hash(vec2 p){ p=vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3))); return -1.0+2.0*fract(sin(p)*43758.5453123);}",
+    "float noise(vec2 p){ vec2 i=floor(p); vec2 f=fract(p); vec2 u=f*f*(3.0-2.0*f);",
+    "  return mix(mix(dot(hash(i+vec2(0.0,0.0)),f-vec2(0.0,0.0)), dot(hash(i+vec2(1.0,0.0)),f-vec2(1.0,0.0)),u.x),",
+    "             mix(dot(hash(i+vec2(0.0,1.0)),f-vec2(0.0,1.0)), dot(hash(i+vec2(1.0,1.0)),f-vec2(1.0,1.0)),u.x),u.y);}",
+    "void main(){",
+    "  vec2 asp = vec2(res.x/res.y,1.0);",
+    "  vec2 st = uv;",
+    "  // flowing liquid field",
+    "  float n1 = noise(st*3.0 + vec2(t*0.08, -t*0.05));",
+    "  float n2 = noise(st*6.0 - vec2(t*0.06, t*0.09));",
+    "  vec2 flow = vec2(n1, n2);",
+    "  // pointer ripple: push pixels away from the cursor, falling off with distance",
+    "  vec2 d = (st - mouse)*asp;",
+    "  float dist = length(d);",
+    "  float ring = sin(dist*22.0 - t*2.2) * exp(-dist*4.5);",
+    "  vec2 push = normalize(d+1e-4) * ring * 0.03;",
+    "  vec2 disp = (flow*0.025 + push) * amp;",
+    "  // chromatic split along the displacement for a premium feel",
+    "  float r = texture2D(tex, st + disp*1.00).r;",
+    "  float g = texture2D(tex, st + disp*1.15).g;",
+    "  float b = texture2D(tex, st + disp*1.30).b;",
+    "  vec3 col = vec3(r,g,b);",
+    "  // subtle vignette + lift",
+    "  col *= 1.0 - 0.35*pow(length((uv-0.5)*vec2(1.1,1.0)),2.0);",
+    "  gl_FragColor = vec4(col,1.0);",
+    "}"
+  ].join("\n");
+
+  function sh(type,src){var s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
+    if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){console.error(gl.getShaderInfoLog(s));return null;}return s;}
+  var prog=gl.createProgram();
+  var vs=sh(gl.VERTEX_SHADER,vsrc), fs=sh(gl.FRAGMENT_SHADER,fsrc);
+  if(!vs||!fs){ fpsEl.textContent="static (shader)"; return; }
+  gl.attachShader(prog,vs);gl.attachShader(prog,fs);gl.linkProgram(prog);
+  if(!gl.getProgramParameter(prog,gl.LINK_STATUS)){console.error(gl.getProgramInfoLog(prog));fpsEl.textContent="static (link)";return;}
+  gl.useProgram(prog);
+
+  var buf=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1, 3,-1, -1,3]),gl.STATIC_DRAW); // big triangle
+  var ploc=gl.getAttribLocation(prog,"p"); gl.enableVertexAttribArray(ploc);
+  gl.vertexAttribPointer(ploc,2,gl.FLOAT,false,0,0);
+
+  var uRes=gl.getUniformLocation(prog,"res"), uMouse=gl.getUniformLocation(prog,"mouse"),
+      uT=gl.getUniformLocation(prog,"t"), uAmp=gl.getUniformLocation(prog,"amp"),
+      uTex=gl.getUniformLocation(prog,"tex");
+  gl.uniform1i(uTex,0);
+
+  var DPR=Math.min(window.devicePixelRatio||1, 2);
+  function resize(){ var w=innerWidth,h=innerHeight;
+    canvas.width=Math.floor(w*DPR); canvas.height=Math.floor(h*DPR);
+    gl.viewport(0,0,canvas.width,canvas.height); gl.uniform2f(uRes,canvas.width,canvas.height); }
+  addEventListener("resize",resize,{passive:true}); resize();
+
+  var mx=0.5,my=0.55, tx=0.5,ty=0.55;
+  function toUV(cx,cy){ tx=cx/innerWidth; ty=1.0-cy/innerHeight; }
+  addEventListener("pointermove",function(e){ toUV(e.clientX,e.clientY); },{passive:true});
+  addEventListener("touchmove",function(e){ if(e.touches[0]) toUV(e.touches[0].clientX,e.touches[0].clientY); },{passive:true});
+
+  poster.style.display="none"; // WebGL is live
+  var amp = reduce.matches ? 0.0 : 1.0;
+  reduce.addEventListener && reduce.addEventListener("change",function(){ amp = reduce.matches?0.0:1.0; if(reduce.matches){draw(0);} });
+
+  // FPS meter (tabular, throttled)
+  var frames=0, acc=0, last=performance.now();
+  function draw(now){
+    var dt=(now-last)/1000; last=now;
+    mx+=(tx-mx)*0.08; my+=(ty-my)*0.08; // smooth follow
+    gl.uniform2f(uMouse,mx,my);
+    gl.uniform1f(uT, now*0.001);
+    gl.uniform1f(uAmp, amp);
+    gl.drawArrays(gl.TRIANGLES,0,3);
+    frames++; acc+=dt;
+    if(acc>=0.5){ fpsEl.textContent=Math.round(frames/acc)+" fps"; frames=0; acc=0; }
+    if(amp>0.0) raf=requestAnimationFrame(draw);
+  }
+  var raf;
+  if(reduce.matches){ gl.uniform1f(uAmp,0.0); draw(performance.now()); fpsEl.textContent="static (reduced motion)"; }
+  else { raf=requestAnimationFrame(draw); }
+
+  // pause when tab hidden (battery)
+  document.addEventListener("visibilitychange",function(){
+    if(document.hidden){ if(raf) cancelAnimationFrame(raf); raf=null; }
+    else if(!reduce.matches && !raf){ last=performance.now(); raf=requestAnimationFrame(draw); }
+  });
+})();
+</script>
+</body>
+</html>
