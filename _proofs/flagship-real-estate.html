@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Hill Register — considered houses in the Texas Hill Country</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,340;0,9..144,500;1,9..144,340&family=Spectral:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f7f4ec;        /* warm paper */
+    --paper-2:#efeadf;
+    --ink:#17150f;          /* near-black, warm */
+    --ink-soft:#4b473d;
+    --ink-faint:#8c877a;
+    --rule:rgba(23,21,15,.16);
+    --rule-soft:rgba(23,21,15,.09);
+    --spot:#6b2d26;         /* oxblood, used only for links */
+    --disp:'Fraunces',Georgia,'Times New Roman',serif;
+    --body:'Spectral',Georgia,serif;
+    --mx:clamp(1.4rem,6vw,8rem);     /* page margin */
+    --col:40rem;                      /* reading measure */
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:var(--body);font-weight:400;font-size:clamp(1rem,.5vw + .9rem,1.08rem);line-height:1.68;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  img{display:block;max-width:100%}
+  a{color:var(--ink);text-decoration:none}
+  .lab{font-family:var(--body);font-variant:small-caps;letter-spacing:.14em;font-size:.82rem;color:var(--ink-faint);font-weight:500}
+  .rule{height:1px;background:var(--rule)}
+
+  /* masthead */
+  header.mast{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding:1.7rem var(--mx) 1.4rem;border-bottom:1px solid var(--rule)}
+  .word{font-family:var(--disp);font-weight:500;font-size:1.02rem;letter-spacing:.26em;text-transform:uppercase}
+  .mnav{display:flex;gap:1.9rem}
+  .mnav a{font-variant:small-caps;letter-spacing:.08em;color:var(--ink-soft);font-size:.92rem}
+  .mnav a:hover{color:var(--ink)}
+
+  /* opening spread: a table of contents, not a hero */
+  .open{padding:clamp(3.5rem,8vw,8.5rem) var(--mx) clamp(3rem,6vw,6rem);display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(2rem,6vw,7rem);align-items:start}
+  .open .say{font-family:var(--disp);font-weight:340;font-size:clamp(2.3rem,4.6vw,4.4rem);line-height:1.08;letter-spacing:-.012em;max-width:16ch}
+  .open .say em{font-style:italic}
+  .open .lead{margin-top:1.8rem;max-width:42ch;color:var(--ink-soft);font-size:1.12rem}
+  .open .lead::before{content:"";display:block;width:3.2rem;height:1px;background:var(--ink);margin-bottom:1.5rem}
+  /* the register index (TOC) */
+  .toc{padding-top:.4rem}
+  .toc .hd{margin-bottom:1.1rem}
+  .toc ol{list-style:none}
+  .toc li{display:grid;grid-template-columns:2.2rem 1fr auto;gap:.7rem;align-items:baseline;padding:.95rem 0;border-top:1px solid var(--rule-soft)}
+  .toc li:first-child{border-top:1px solid var(--rule)}
+  .toc .no{font-family:var(--disp);font-style:italic;color:var(--ink-faint);font-size:.95rem}
+  .toc .nm{font-family:var(--disp);font-size:1.12rem}
+  .toc .pl{font-variant:small-caps;letter-spacing:.05em;color:var(--ink-faint);font-size:.86rem}
+
+  /* full-bleed plate */
+  .plate{position:relative}
+  .plate img{width:100%;height:clamp(60vh,76vh,88vh);object-fit:cover}
+  .plate .cap{display:flex;justify-content:space-between;gap:1rem;padding:.9rem var(--mx);border-bottom:1px solid var(--rule)}
+  .plate .cap .t{font-family:var(--disp);font-style:italic}
+  .plate .cap .m{font-variant:small-caps;letter-spacing:.07em;color:var(--ink-faint);font-size:.88rem}
+
+  /* register entries */
+  .reg{padding:clamp(3rem,7vw,7rem) 0 0}
+  .entry{padding:0 var(--mx) clamp(3.5rem,8vw,8rem)}
+  .entry .frame{overflow:hidden}
+  .entry .frame img{width:100%;height:clamp(42vh,56vh,64vh);object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+  .entry:hover .frame img{transform:scale(1.02)}
+  .entry .meta{display:grid;grid-template-columns:2.4rem 1fr;gap:1.2rem;padding-top:1.5rem}
+  .entry .no{font-family:var(--disp);font-style:italic;color:var(--ink-faint);font-size:1.05rem;padding-top:.25rem}
+  .entry h3{font-family:var(--disp);font-weight:340;font-size:clamp(1.8rem,3vw,2.7rem);line-height:1.05;letter-spacing:-.01em}
+  .entry .desc{font-family:var(--disp);font-style:italic;color:var(--ink-soft);font-size:1.2rem;margin:.7rem 0 1.2rem;max-width:40ch}
+  .entry .spec{font-variant:small-caps;letter-spacing:.06em;color:var(--ink-faint);font-size:.9rem;display:flex;flex-wrap:wrap;gap:.2rem .9rem}
+  .entry .spec span{position:relative;padding-right:.9rem}
+  .entry .spec span:not(:last-child)::after{content:"·";position:absolute;right:.1rem;color:var(--rule)}
+  .entry .more{display:inline-block;margin-top:1.3rem;font-family:var(--disp);font-style:italic;font-size:1.02rem;border-bottom:1px solid var(--spot);color:var(--spot);padding-bottom:1px}
+  /* alternate: wide entry with image right */
+  .entry.wide{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(1.5rem,4vw,4rem);align-items:center}
+  .entry.wide .frame img{height:clamp(46vh,60vh,66vh)}
+  .entry.wide .meta{grid-template-columns:2.4rem 1fr;align-content:center}
+
+  /* the practice — editorial note, not steps */
+  .practice{border-top:1px solid var(--rule);padding:clamp(3.5rem,8vw,8rem) var(--mx);display:grid;grid-template-columns:.55fr 1.45fr;gap:clamp(1.5rem,5vw,6rem)}
+  .practice .note p{max-width:var(--col);margin-bottom:1.3rem;font-size:1.14rem;color:var(--ink-soft)}
+  .practice .note p:first-child{color:var(--ink);font-family:var(--disp);font-size:clamp(1.3rem,2.1vw,1.8rem);line-height:1.35;font-weight:340}
+  .practice .note p:first-child::first-letter{font-size:1em}
+
+  /* enquiries — restraint */
+  .enq{border-top:1px solid var(--rule);background:var(--ink);color:var(--paper);padding:clamp(4rem,9vw,9rem) var(--mx)}
+  .enq .big{font-family:var(--disp);font-weight:340;font-size:clamp(2rem,4vw,3.6rem);line-height:1.08;letter-spacing:-.012em;max-width:18ch}
+  .enq .big em{font-style:italic}
+  .enq .row{margin-top:2.6rem;display:flex;flex-wrap:wrap;gap:1.4rem 3rem;align-items:baseline;border-top:1px solid rgba(247,244,236,.22);padding-top:1.8rem}
+  .enq a.mail{font-family:var(--disp);font-size:clamp(1.3rem,2.4vw,2rem);color:var(--paper);border-bottom:1px solid rgba(247,244,236,.5);padding-bottom:2px}
+  .enq a.mail:hover{border-color:var(--paper)}
+  .enq .fine{color:rgba(247,244,236,.6);font-variant:small-caps;letter-spacing:.06em;font-size:.9rem}
+
+  footer{padding:2.2rem var(--mx) 3rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.8rem 2rem;color:var(--ink-faint)}
+  footer .word{color:var(--ink);font-size:.82rem}
+  footer .pv{font-size:.82rem;max-width:52ch;font-variant:normal;letter-spacing:0}
+
+  /* quiet motion */
+  .rise{opacity:0;transform:translateY(14px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+  .rise.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.rise{opacity:1;transform:none;transition:none}.entry .frame img{transition:none}}
+
+  @media(max-width:880px){
+    .open{grid-template-columns:1fr;gap:3rem}
+    .entry.wide{grid-template-columns:1fr}
+    .practice{grid-template-columns:1fr;gap:1.5rem}
+    .mnav{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="mast">
+  <span class="word">The&nbsp;Hill&nbsp;Register</span>
+  <nav class="mnav">
+    <a href="#register">Houses</a>
+    <a href="#practice">The practice</a>
+    <a href="#enquiries">Enquiries</a>
+  </nav>
+</header>
+
+<section class="open">
+  <div>
+    <h1 class="say">A register of <em>considered</em> houses in the Texas Hill&nbsp;Country.</h1>
+    <p class="lead">We represent a small number of homes at a time — each one architecturally particular, each shown quietly to the few buyers who understand what they are looking at.</p>
+  </div>
+  <div class="toc rise">
+    <div class="hd lab">In the current register — Spring 2026</div>
+    <ol>
+      <li><span class="no">i</span><span class="nm">Calder Ridge</span><span class="pl">Austin</span></li>
+      <li><span class="no">ii</span><span class="nm">The Blanco House</span><span class="pl">Wimberley</span></li>
+      <li><span class="no">iii</span><span class="nm">Cypress Bend</span><span class="pl">Blanco</span></li>
+      <li><span class="no">iv</span><span class="nm">Field House</span><span class="pl">Round Mountain</span></li>
+    </ol>
+  </div>
+</section>
+
+<figure class="plate">
+  <img src="../media/real-estate/poster.jpg" alt="Calder Ridge at golden hour — glass, limestone and a still reflecting pool">
+  <figcaption class="cap">
+    <span class="t">Calder Ridge, Austin</span>
+    <span class="m">No. i — in the register</span>
+  </figcaption>
+</figure>
+
+<main class="reg" id="register">
+
+  <article class="entry rise">
+    <div class="frame"><img src="../media/real-estate/still-a.jpg" alt="A glass-walled room opening to the hill country"></div>
+    <div class="meta">
+      <div class="no">ii</div>
+      <div>
+        <h3>The Blanco House</h3>
+        <p class="desc">A single long room that follows the ridge, so the light reads each wall before you do.</p>
+        <div class="spec"><span>Completed 2019</span><span>Limestone &amp; glass</span><span>42 acres</span><span>Four bedrooms</span><span>Price on application</span></div>
+        <a class="more" href="#enquiries">Request the folio →</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="entry wide rise">
+    <div class="frame"><img src="../media/real-estate/still-b.jpg" alt="Old limestone kept warm by late sun"></div>
+    <div class="meta">
+      <div class="no">iii</div>
+      <div>
+        <h3>Cypress Bend</h3>
+        <p class="desc">Old stone kept warm by late sun, set where the river turns and slows.</p>
+        <div class="spec"><span>Restored 2021</span><span>Original 1931 stonework</span><span>On the Blanco river</span><span>Three bedrooms</span><span>Price on application</span></div>
+        <a class="more" href="#enquiries">Request the folio →</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="entry rise">
+    <div class="frame"><img src="../media/real-estate/still-c.jpg" alt="A still infinity pool holding the evening sky"></div>
+    <div class="meta">
+      <div class="no">iv</div>
+      <div>
+        <h3>Field House</h3>
+        <p class="desc">The pool holds the whole sky, and waits — as the house has — for the right buyer.</p>
+        <div class="spec"><span>Completed 2022</span><span>Board-formed concrete</span><span>Off-grid capable</span><span>58 acres</span><span>Price on application</span></div>
+        <a class="more" href="#enquiries">Request the folio →</a>
+      </div>
+    </div>
+  </article>
+
+</main>
+
+<section class="practice" id="practice">
+  <div class="lab">The practice</div>
+  <div class="note rise">
+    <p>We do not keep an inventory. We take on a house when we believe we understand it, and we stay with it until it finds the person who will live in it well.</p>
+    <p>That means fewer listings, longer conversations, and a view of worth that an algorithm cannot give you. We write down what a house is — its structure, its light, the sentence the usual listing leaves out — and we show it privately, without theatre.</p>
+    <p>If a house in the register speaks to you, the folio tells you everything: drawings, provenance, the honest condition of the stone. Enquiries are read by the two people who run the practice, and answered the same way.</p>
+  </div>
+</section>
+
+<section class="enq" id="enquiries">
+  <h2 class="big">Enquiries are handled <em>privately.</em></h2>
+  <div class="row">
+    <a class="mail" href="#enquiries">register@example.com</a>
+    <span class="fine">By appointment · the Texas Hill Country</span>
+  </div>
+</section>
+
+<footer>
+  <span class="word">The Hill Register</span>
+  <span class="pv">Concept demo for a fictional brand. A live enquiry form would collect only your name and how to reach you, used solely to answer your enquiry and never sold or shared.</span>
+  <span class="lab">© 2026 — a Trade Front Studio concept</span>
+</footer>
+
+<script>
+  (function(){
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {rootMargin:'0px 0px -12% 0px'});
+    document.querySelectorAll('.rise').forEach(function(el){ io.observe(el); });
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halden &amp; Voss | Real estate concept (split editorial)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --canvas:#f4efe6;--ink:#1c1a17;--ink2:#65625d;--panel:#eae5dd;--panel2:#e1dcd3;
+    --line:rgba(28,26,23,.16);--line-strong:rgba(28,26,23,.42);
+    --accent:#8a3b2a;--accent-ink:#f4efe6;--accent-hover:#9b5848;
+    --disp:'Libre Caslon Text',Georgia,serif;--body:'Libre Franklin',system-ui,sans-serif;--mono:'DM Mono',ui-monospace,monospace;
+    --gutter:clamp(1.5rem,4vw,4rem);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--canvas);color:var(--ink);font-family:var(--body);font-weight:400;line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  .wrap{display:grid;grid-template-columns:44% 56%;min-height:100vh}
+  /* sticky image rail */
+  .rail{position:sticky;top:0;height:100vh;overflow:hidden;background:#0b0b0b}
+  .rail img{width:100%;height:100%;object-fit:cover;filter:saturate(1.02)}
+  .rail .tag{position:absolute;left:1.5rem;bottom:1.5rem;color:var(--canvas);font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+  .rail .chip{position:absolute;left:1.5rem;top:1.5rem;color:var(--canvas);font-family:var(--mono);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;opacity:.85;border:1px solid rgba(244,239,230,.4);padding:.3rem .55rem;border-radius:999px}
+  /* content column */
+  .col{padding:0 var(--gutter)}
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:1.5rem 0;border-bottom:1px solid var(--line);position:sticky;top:0;background:color-mix(in srgb,var(--canvas) 90%,transparent);backdrop-filter:blur(8px);z-index:5}
+  .brand{font-family:var(--disp);font-size:1.15rem;letter-spacing:.02em}
+  .nav{display:flex;gap:1.4rem;align-items:center;font-size:.82rem}
+  .nav a{color:var(--ink2)}
+  .btn{display:inline-block;background:var(--accent);color:var(--accent-ink);padding:.7rem 1.15rem;border-radius:2px;font-size:.82rem;font-weight:500;letter-spacing:.01em;transition:background .2s}
+  .btn:hover{background:var(--accent-hover)}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line-strong)}
+  section{padding:clamp(3.5rem,7vw,7rem) 0;border-bottom:1px solid var(--line)}
+  .eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-text,var(--accent));margin-bottom:1.4rem}
+  h1{font-family:var(--disp);font-weight:400;font-size:clamp(2.6rem,5.2vw,4.6rem);line-height:1.02;letter-spacing:-.01em;margin-bottom:1.6rem}
+  h1 em{font-style:italic;color:var(--accent)}
+  .lead{font-size:clamp(1.1rem,1.5vw,1.35rem);color:var(--ink2);max-width:34ch}
+  .hero .acts{margin-top:2.2rem;display:flex;gap:.8rem;flex-wrap:wrap}
+  h2{font-family:var(--disp);font-weight:400;font-size:clamp(1.7rem,2.8vw,2.6rem);margin-bottom:2rem;letter-spacing:-.01em}
+  .sel{display:flex;flex-direction:column;gap:2.2rem}
+  .sel .item{display:grid;grid-template-columns:7.5rem 1fr;gap:1.4rem;align-items:center}
+  .sel .item img{aspect-ratio:1;object-fit:cover;border-radius:2px;width:100%}
+  .sel .k{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);margin-bottom:.4rem}
+  .sel .h{font-family:var(--disp);font-size:1.3rem;line-height:1.25}
+  .idx{border-top:1px solid var(--line)}
+  .idx .row{display:grid;grid-template-columns:3rem 1fr;gap:1rem;padding:1.1rem 0;border-bottom:1px solid var(--line);align-items:baseline}
+  .idx .n{font-family:var(--mono);font-size:.8rem;color:var(--accent)}
+  .idx .t{font-family:var(--disp);font-size:1.25rem}
+  .idx .d{grid-column:2;color:var(--ink2);font-size:.95rem;margin-top:.3rem}
+  .steps{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6rem}
+  .steps .s{padding:1.4rem;background:var(--panel);border-radius:3px}
+  .steps .s .n{font-family:var(--mono);color:var(--accent);font-size:.78rem;margin-bottom:.6rem}
+  .steps .s .t{font-family:var(--disp);font-size:1.15rem;margin-bottom:.4rem}
+  .steps .s .d{color:var(--ink2);font-size:.9rem}
+  .quote{font-family:var(--disp);font-style:italic;font-size:clamp(1.5rem,2.6vw,2.3rem);line-height:1.3;max-width:28ch}
+  .foot{padding:clamp(3rem,6vw,5rem) 0 2rem;border-bottom:0}
+  .foot .big{font-family:var(--disp);font-size:clamp(2rem,3.4vw,3rem);margin-bottom:1.6rem}
+  .foot .meta{display:flex;gap:2.5rem;flex-wrap:wrap;color:var(--ink2);font-size:.85rem;margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid var(--line)}
+  .priv{font-size:.72rem;color:var(--ink2);margin-top:1.5rem;max-width:52ch;opacity:.85}
+  @media(max-width:860px){
+    .wrap{grid-template-columns:1fr}
+    .rail{position:relative;height:56vh}
+    .nav .lk{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <aside class="rail">
+    <img src="../media/real-estate/poster.jpg" alt="A hill country home at golden hour">
+    <span class="chip">Concept demo · fictional brand</span>
+    <span class="tag">Halden &amp; Voss — Houston</span>
+  </aside>
+  <div class="col">
+    <header class="topbar">
+      <span class="brand">Halden &amp; Voss</span>
+      <nav class="nav">
+        <a class="lk" href="#selected">Homes</a>
+        <a class="lk" href="#approach">Approach</a>
+        <a class="btn" href="#contact">Book a viewing</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">Houston homes, closely read</p>
+      <h1>Good houses rarely <em>shout</em></h1>
+      <p class="lead">Halden &amp; Voss sells and advises on established Houston homes, in neighborhoods where the street tells you more than the listing.</p>
+      <div class="acts">
+        <a class="btn" href="#contact">Book a private viewing</a>
+        <a class="btn ghost" href="#selected">See selected homes</a>
+      </div>
+    </section>
+
+    <section id="selected">
+      <h2>Selected homes</h2>
+      <div class="sel">
+        <div class="item"><img src="../media/real-estate/still-a.jpg" alt=""><div><div class="k">Glass wall</div><div class="h">Light reads the room before we do</div></div></div>
+        <div class="item"><img src="../media/real-estate/still-b.jpg" alt=""><div><div class="k">Limestone</div><div class="h">Old stone kept warm by late sun</div></div></div>
+        <div class="item"><img src="../media/real-estate/still-c.jpg" alt=""><div><div class="k">Still water</div><div class="h">Ask about what the listing skips</div></div></div>
+      </div>
+    </section>
+
+    <section id="approach">
+      <h2>What we do</h2>
+      <div class="idx">
+        <div class="row"><span class="n">01</span><span class="t">Private viewings</span><span class="d">Shown quietly, by appointment, to buyers who can see the land.</span></div>
+        <div class="row"><span class="n">02</span><span class="t">Off-market introductions</span><span class="d">Homes that never reach a portal, matched to the right buyer.</span></div>
+        <div class="row"><span class="n">03</span><span class="t">Pricing strategy</span><span class="d">An honest view of what a house is worth, in writing.</span></div>
+        <div class="row"><span class="n">04</span><span class="t">Negotiation and terms</span><span class="d">We hold the line on terms, not just the number.</span></div>
+        <div class="row"><span class="n">05</span><span class="t">Staging and photography</span><span class="d">The house shown the way it actually lives.</span></div>
+        <div class="row"><span class="n">06</span><span class="t">Closing coordination</span><span class="d">Every date tracked, every party kept in step.</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>How it goes</h2>
+      <div class="steps">
+        <div class="s"><div class="n">01</div><div class="t">Private consultation</div><div class="d">We walk the home and listen before we advise.</div></div>
+        <div class="s"><div class="n">02</div><div class="t">Strategy in writing</div><div class="d">Price, timing and method, set down on one page.</div></div>
+        <div class="s"><div class="n">03</div><div class="t">Launch and showings</div><div class="d">A small, deliberate circle of buyers.</div></div>
+        <div class="s"><div class="n">04</div><div class="t">Close and handover</div><div class="d">We stay until the keys change hands.</div></div>
+      </div>
+    </section>
+
+    <section>
+      <p class="quote">"We read houses the way a good critic reads a novel — the structure under the paint, the way light moves through a hallway at four in the afternoon, and the sentence the listing leaves out."</p>
+    </section>
+
+    <section id="contact" class="foot">
+      <div class="big">Book a private viewing</div>
+      <a class="btn" href="#contact">Request an appointment</a>
+      <div class="meta">
+        <span>By appointment · Houston, TX</span>
+        <span>hello@example.com</span>
+        <span>(000) 000‑0000</span>
+      </div>
+      <p class="priv">Concept demo for a fictional brand. A contact form on the live site would collect only your name and how to reach you, used solely to arrange a viewing and never sold or shared.</p>
+    </section>
+  </div>
+</div>
+</body>
+</html>

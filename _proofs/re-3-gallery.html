@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maison Bexley | Real estate concept (gallery)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --canvas:#f4efe6;--ink:#1c1a17;--ink2:#65625d;--panel:#eae5dd;--panel2:#e1dcd3;
+    --line:rgba(28,26,23,.16);--line-strong:rgba(28,26,23,.42);
+    --accent:#8a3b2a;--accent-ink:#f4efe6;--accent-hover:#9b5848;
+    --disp:'Libre Caslon Text',Georgia,serif;--body:'Libre Franklin',system-ui,sans-serif;--mono:'DM Mono',ui-monospace,monospace;
+    --gutter:clamp(1.25rem,5vw,6rem);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--canvas);color:var(--ink);font-family:var(--body);line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  .mast{display:flex;align-items:center;justify-content:space-between;padding:1.3rem var(--gutter);border-bottom:1px solid var(--ink);position:sticky;top:0;background:color-mix(in srgb,var(--canvas) 92%,transparent);backdrop-filter:blur(8px);z-index:9}
+  .mast .brand{font-family:var(--disp);font-size:1.2rem}
+  .mast .mid{font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2)}
+  .mast .nav{display:flex;gap:1.3rem;align-items:center;font-size:.82rem}
+  .mast .nav a{color:var(--ink2)}
+  .btn{display:inline-block;background:var(--accent);color:var(--accent-ink);padding:.7rem 1.15rem;border-radius:2px;font-size:.82rem;font-weight:500;transition:background .2s}
+  .btn:hover{background:var(--accent-hover)}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line-strong)}
+  /* hero: asymmetric type over image */
+  .hero{position:relative;padding:clamp(3.5rem,9vw,9rem) var(--gutter) clamp(3rem,6vw,6rem);display:grid;grid-template-columns:1.3fr .7fr;gap:clamp(1.5rem,4vw,4rem);align-items:end;border-bottom:1px solid var(--ink)}
+  .hero .eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:1.5rem}
+  .hero h1{font-family:var(--disp);font-weight:400;font-size:clamp(3rem,8vw,7.5rem);line-height:.98;letter-spacing:-.02em}
+  .hero h1 em{font-style:italic;color:var(--accent)}
+  .hero .side{padding-bottom:.6rem}
+  .hero .lead{font-size:clamp(1.05rem,1.4vw,1.25rem);color:var(--ink2);margin-bottom:1.6rem}
+  .hero .acts{display:flex;gap:.7rem;flex-wrap:wrap}
+  /* mosaic */
+  .mosaic{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:.6rem;padding:var(--gutter);aspect-ratio:auto}
+  .mosaic figure{position:relative;overflow:hidden;border-radius:2px;background:#0b0b0b}
+  .mosaic img{width:100%;height:100%;object-fit:cover}
+  .mosaic .big{grid-column:span 2;grid-row:span 2}
+  .mosaic figcaption{position:absolute;left:.8rem;bottom:.8rem;color:var(--canvas);font-family:var(--mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+  /* statement */
+  .stmt{padding:clamp(4rem,9vw,8rem) var(--gutter);text-align:center;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+  .stmt p{font-family:var(--disp);font-size:clamp(1.7rem,3.6vw,3.2rem);line-height:1.25;max-width:22ch;margin:0 auto}
+  .stmt em{font-style:italic;color:var(--accent)}
+  /* services index two-col */
+  .svc{padding:clamp(3.5rem,7vw,6rem) var(--gutter)}
+  .svc h2,.proc h2{font-family:var(--disp);font-weight:400;font-size:clamp(1.6rem,2.4vw,2.2rem);margin-bottom:2.2rem}
+  .svc .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 clamp(2rem,5vw,5rem)}
+  .svc .row{display:grid;grid-template-columns:2.5rem 1fr;gap:.8rem;padding:1.2rem 0;border-top:1px solid var(--line);align-items:baseline}
+  .svc .n{font-family:var(--mono);font-size:.78rem;color:var(--accent)}
+  .svc .t{font-family:var(--disp);font-size:1.2rem}
+  .svc .d{grid-column:2;color:var(--ink2);font-size:.9rem;margin-top:.3rem}
+  /* process horizontal */
+  .proc{padding:clamp(3.5rem,7vw,6rem) var(--gutter);background:var(--panel)}
+  .proc .track{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem}
+  .proc .s .n{font-family:var(--mono);color:var(--accent);font-size:.78rem;margin-bottom:.7rem;padding-top:.7rem;border-top:2px solid var(--accent)}
+  .proc .s .t{font-family:var(--disp);font-size:1.15rem;margin-bottom:.4rem}
+  .proc .s .d{color:var(--ink2);font-size:.9rem}
+  /* footer */
+  .foot{padding:clamp(4rem,8vw,7rem) var(--gutter) 2.5rem;text-align:center}
+  .foot .big{font-family:var(--disp);font-size:clamp(2.2rem,5vw,4rem);margin-bottom:1.8rem;line-height:1.05}
+  .foot .meta{display:flex;gap:2.5rem;justify-content:center;flex-wrap:wrap;color:var(--ink2);font-size:.85rem;margin-top:2.5rem}
+  .priv{font-size:.72rem;color:var(--ink2);margin-top:1.4rem;opacity:.85}
+  @media(max-width:820px){
+    .hero{grid-template-columns:1fr}
+    .mosaic{grid-template-columns:1fr 1fr}
+    .mosaic .big{grid-column:span 2;grid-row:span 1;aspect-ratio:16/10}
+    .svc .grid,.proc .track{grid-template-columns:1fr}
+    .mast .nav .lk{display:none}
+  }
+</style>
+</head>
+<body>
+  <header class="mast">
+    <span class="brand">Maison Bexley</span>
+    <span class="mid">Dallas · by appointment</span>
+    <nav class="nav">
+      <a class="lk" href="#homes">Homes</a>
+      <a class="lk" href="#approach">Approach</a>
+      <a class="btn" href="#contact">Book</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Dallas homes, by hand · Concept demo</p>
+      <h1>Homes chosen with <em>patience</em></h1>
+    </div>
+    <div class="side">
+      <p class="lead">Maison Bexley represents a small circle of Dallas homes, matching each house with the family that will live in it slowly.</p>
+      <div class="acts">
+        <a class="btn" href="#contact">Book a private viewing</a>
+        <a class="btn ghost" href="#homes">See homes</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="homes" class="mosaic">
+    <figure class="big"><img src="../media/real-estate/poster.jpg" alt="A modernist terrace at golden hour"><figcaption>Calder Ridge · golden hour</figcaption></figure>
+    <figure><img src="../media/real-estate/still-a.jpg" alt=""><figcaption>Glazing, chosen slowly</figcaption></figure>
+    <figure><img src="../media/real-estate/still-b.jpg" alt=""><figcaption>Stone that ages in plain view</figcaption></figure>
+    <figure><img src="../media/real-estate/still-c.jpg" alt=""><figcaption>The pool waits for its buyer</figcaption></figure>
+  </section>
+
+  <section class="stmt">
+    <p>A good house is made slowly, and it should be sold the <em>same way</em>.</p>
+  </section>
+
+  <section id="approach" class="svc">
+    <h2>What we do</h2>
+    <div class="grid">
+      <div class="row"><span class="n">01</span><span class="t">Private viewings</span><span class="d">Shown quietly, by appointment only.</span></div>
+      <div class="row"><span class="n">02</span><span class="t">Off-market introductions</span><span class="d">Homes that never reach a portal.</span></div>
+      <div class="row"><span class="n">03</span><span class="t">Pricing strategy</span><span class="d">What a house is worth, honestly and in writing.</span></div>
+      <div class="row"><span class="n">04</span><span class="t">Negotiation and terms</span><span class="d">We hold the line on terms, not just price.</span></div>
+      <div class="row"><span class="n">05</span><span class="t">Staging and photography</span><span class="d">The house shown the way it lives.</span></div>
+      <div class="row"><span class="n">06</span><span class="t">Closing coordination</span><span class="d">Every date tracked to handover.</span></div>
+    </div>
+  </section>
+
+  <section class="proc">
+    <h2>How it goes</h2>
+    <div class="track">
+      <div class="s"><div class="n">01</div><div class="t">Consultation</div><div class="d">We walk the home and listen first.</div></div>
+      <div class="s"><div class="n">02</div><div class="t">Strategy</div><div class="d">Price, timing and method on one page.</div></div>
+      <div class="s"><div class="n">03</div><div class="t">Showings</div><div class="d">A small, deliberate circle of buyers.</div></div>
+      <div class="s"><div class="n">04</div><div class="t">Close</div><div class="d">We stay until the keys change hands.</div></div>
+    </div>
+  </section>
+
+  <section id="contact" class="foot">
+    <div class="big">Book a private viewing</div>
+    <a class="btn" href="#contact">Request an appointment</a>
+    <div class="meta"><span>By appointment · Dallas, TX</span><span>hello@example.com</span><span>(000) 000‑0000</span></div>
+    <p class="priv">Concept demo for a fictional brand. A live contact form would collect only your name and how to reach you, used only to arrange a viewing.</p>
+  </section>
+</body>
+</html>
